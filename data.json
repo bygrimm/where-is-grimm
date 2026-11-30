@@ -1,9 +1,9 @@
 {
   "active": [
-    "wrekdt",
+    "dytzy",
     "erotyik"
   ],
-  "date": "NOVEMBER 29 . 2026",
+  "date": "NOVEMBER 30 . 2026",
   "blog_list_label": "BLOGS",
   "groups": [
     {
@@ -33,7 +33,7 @@
       "muse": "anastasia hollis",
       "status": "high",
       "link": "https://www.tumblr.com/dytzy",
-      "last_active": "2026-11-24"
+      "last_active": "2026-11-30"
     },
     {
       "id": "wrekdt",
@@ -49,7 +49,7 @@
       "muse": "juniper castro",
       "status": "sporadic",
       "link": "https://www.tumblr.com/erotiyk",
-      "last_active": "2026-11-29"
+      "last_active": "2026-11-30"
     },
     {
       "id": "willa-jean",
@@ -123,11 +123,11 @@
     "small_size": "0.6rem"
   },
   "stats": {
-    "total_days_recorded": 39,
+    "total_days_recorded": 40,
     "blog_active_days": {
-      "dytzy": 2,
+      "dytzy": 3,
       "wrekdt": 3,
-      "erotyik": 17,
+      "erotyik": 18,
       "willa-jean": 12,
       "iconik": 7,
       "godbrks": 4,
@@ -278,6 +278,10 @@
       ],
       "2026-11-29": [
         "wrekdt",
+        "erotyik"
+      ],
+      "2026-11-30": [
+        "dytzy",
         "erotyik"
       ]
     }
