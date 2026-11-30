@@ -65,6 +65,23 @@ function hubFallback(panel, msg) {
   return line;
 }
 
+// The iframe is scaled by --hub-scale (see style.css). A transform is visual
+// only, so the frame keeps reserving its UNscaled height in the flow — cancel
+// that surplus with a negative margin, re-checked while the panel is open
+// because Tally rewrites the height as the form grows and shrinks.
+function syncHubHeight(panel) {
+  const frame = panel.querySelector('iframe');
+  if (!frame) return;
+  const layoutH = frame.offsetHeight;
+  const visualH = frame.getBoundingClientRect().height;
+  if (!layoutH || !visualH) return;
+  const surplus = Math.round(visualH - layoutH);
+  if (frame.dataset.surplus !== String(surplus)) {
+    frame.dataset.surplus = String(surplus);
+    frame.style.marginBottom = surplus + 'px';
+  }
+}
+
 function setupHub() {
   const toggle = document.getElementById('hubToggle');
   const panel = document.getElementById('hubPanel');
@@ -115,6 +132,11 @@ function setupHub() {
         // widget blocked: render it anyway, just without auto-height
         frame.src = TALLY_EMBED;
       }
+
+      // keep the flow in step with Tally's height; syncHubHeight no-ops while
+      // the panel is collapsed (a display:none frame measures 0)
+      setInterval(() => syncHubHeight(panel), 400);
+      window.addEventListener('resize', () => syncHubHeight(panel));
 
       let painted = false;
       frame.addEventListener('load', () => { painted = true; }, { once: true });

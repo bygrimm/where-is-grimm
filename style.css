@@ -384,12 +384,20 @@
     padding: 0.9rem 0.15rem 0.2rem;
     animation: fadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
+  /* The form is cross-origin, so its type cannot be restyled from here — the
+     only page-side lever is a whole-frame zoom. --hub-scale is that zoom: the
+     iframe is laid out 1/scale wider and then scaled back down, so the form
+     still fills the card edge to edge while every glyph inside is smaller.
+     script.js cancels the height it still reserves in the flow. */
+  .hub { --hub-scale: 0.8; }
   .hub-panel iframe {
     display: block;
-    width: 100%;
+    width: calc(100% / var(--hub-scale, 1));
     border: 0;
     background: transparent;
     color-scheme: dark;
+    transform: scale(var(--hub-scale, 1));
+    transform-origin: top left;
   }
   .hub-fallback {
     font-family: var(--mono-font);
