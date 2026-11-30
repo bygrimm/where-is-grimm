@@ -133,6 +133,20 @@ function setupHub() {
         frame.src = TALLY_EMBED;
       }
 
+      // Tally's resizer sets scrolling="no", which makes any moment where its
+      // height lags (a page change, a validation banner) silently unreachable —
+      // clipped content with no way to scroll to it. Strip the attribute and
+      // put it back the moment the resizer re-adds it: a scrollbar only ever
+      // appears if the frame really is taller than the box.
+      const allowScroll = () => {
+        if (frame.hasAttribute('scrolling')) frame.removeAttribute('scrolling');
+      };
+      allowScroll();
+      new MutationObserver(allowScroll).observe(frame, {
+        attributes: true,
+        attributeFilter: ['scrolling'],
+      });
+
       // keep the flow in step with Tally's height; syncHubHeight no-ops while
       // the panel is collapsed (a display:none frame measures 0)
       setInterval(() => syncHubHeight(panel), 400);
