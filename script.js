@@ -23,6 +23,93 @@ const noteDisplay = document.getElementById('noteDisplay');
 
 let state = null;
 
+// ----- interest hub ------------------------------------------------------
+// A Tally form lives behind this toggle. The iframe is injected on FIRST
+// open (never kept in a display:none box) because Tally's dynamicHeight
+// measures the form and would report 0 inside a hidden container.
+const TALLY_EMBED =
+  'https://tally.so/embed/GelVWk?hideTitle=1&transparentBackground=1&dynamicHeight=1';
+const TALLY_WIDGET = 'https://tally.so/widgets/embed.js';
+
+function loadTallyWidget(done) {
+  if (window.Tally) return done();
+  const existing = document.querySelector(`script[src="${TALLY_WIDGET}"]`);
+  if (existing) {
+    existing.addEventListener('load', done, { once: true });
+    existing.addEventListener('error', done, { once: true });
+    return;
+  }
+  const s = document.createElement('script');
+  s.src = TALLY_WIDGET;
+  s.onload = done;
+  s.onerror = done;
+  document.body.appendChild(s);
+}
+
+function setupHub() {
+  const toggle = document.getElementById('hubToggle');
+  const panel = document.getElementById('hubPanel');
+  if (!toggle || !panel) return;
+
+  toggle.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+
+    if (isOpen) {
+      toggle.setAttribute('aria-expanded', 'false');
+      panel.classList.remove('open');
+      return;
+    }
+
+    toggle.setAttribute('aria-expanded', 'true');
+    panel.classList.add('open');
+
+    // bring the form into view — Tally only fills an iframe once it is near
+    // the viewport, so an opened-but-offscreen hub would otherwise stay blank
+    panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+
+    // build the embed exactly once — collapsing keeps the iframe alive so a
+    // half-filled form survives a mis-tap
+    if (panel.dataset.loaded === 'true') return;
+    panel.dataset.loaded = 'true';
+
+    const frame = document.createElement('iframe');
+    frame.setAttribute('data-tally-src', TALLY_EMBED);
+    frame.width = '100%';
+    frame.height = '700';
+    frame.setAttribute('frameborder', '0');
+    frame.setAttribute('marginheight', '0');
+    frame.setAttribute('marginwidth', '0');
+    frame.title = "GRIMMY'S INTEREST HUB";
+    panel.appendChild(frame);
+
+    // if Tally's widget never arrives, leave a plain link instead of a void
+    const watchdog = setTimeout(() => {
+      if (frame.getAttribute('src')) return;
+      frame.remove();
+      // static markup, no interpolated user data — nothing to sanitise
+      const fallback = document.createElement('div');
+      fallback.className = 'hub-fallback';
+      fallback.append("the form wouldn't load — ");
+      const link = document.createElement('a');
+      link.href = 'https://tally.so/r/GelVWk';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'open it in tally';
+      fallback.appendChild(link);
+      panel.appendChild(fallback);
+    }, 8000);
+
+    loadTallyWidget(() => {
+      clearTimeout(watchdog);
+      if (window.Tally) {
+        window.Tally.loadEmbeds();
+      } else if (frame.dataset.tallySrc && !frame.getAttribute('src')) {
+        frame.src = frame.dataset.tallySrc; // fixed height, but at least it shows
+      }
+    });
+  });
+}
+
 function applyTheme(t) {
   const r = document.documentElement.style;
   r.setProperty('--bg', t.bg_color);
@@ -202,3 +289,4 @@ async function loadCount() {
 
 loadData();
 loadCount();
+setupHub();
