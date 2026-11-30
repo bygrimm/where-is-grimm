@@ -389,7 +389,7 @@
      iframe is laid out 1/scale wider and then scaled back down, so the form
      still fills the card edge to edge while every glyph inside is smaller.
      script.js cancels the height it still reserves in the flow. */
-  .hub { --hub-scale: 0.8; }
+  .hub { --hub-scale: 0.85; }
   .hub-panel iframe {
     display: block;
     width: calc(100% / var(--hub-scale, 1));

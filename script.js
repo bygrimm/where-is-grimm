@@ -33,7 +33,7 @@ let state = null;
 //   2. the iframe is never kept in a display:none box, or that first
 //      measurement comes back as zero.
 const TALLY_EMBED =
-  'https://tally.so/embed/GelVWk?hideTitle=1&transparentBackground=1&dynamicHeight=1&formEventsForwarding=1';
+  'https://tally.so/embed/GelVWk?hideTitle=1&transparentBackground=1&dynamicHeight=1';
 const TALLY_WIDGET = 'https://tally.so/widgets/embed.js';
 
 function loadTallyWidget(done) {
