@@ -22,11 +22,20 @@
     "slow": "LOW ACTIVITY",
     "semi-hiatus": "SEMI - HIATUS",
     "hiatus": "HIATUS",
-    "in-progress": "REMAKING"
+    "in-progress": "REMAKING",
+    "main": "PRIMARY"
   },
   "footer_tagline": "& new blogs will go here!",
   "footer_note": "updated daily — check before reaching out!",
   "blogs": [
+    {
+      "id": "erotyik",
+      "url": "EROTIYK",
+      "muse": "juniper castro",
+      "status": "main",
+      "link": "https://www.tumblr.com/erotiyk",
+      "last_active": "2026-11-30"
+    },
     {
       "id": "dytzy",
       "url": "DYTZIES",
@@ -39,33 +48,34 @@
       "id": "wrekdt",
       "url": "WREKDT",
       "muse": "jonah marsden",
-      "status": "building",
+      "status": "high",
       "link": "https://www.tumblr.com/wrekdt",
       "last_active": "2026-12-09"
-    },
-    {
-      "id": "erotyik",
-      "url": "EROTIYK",
-      "muse": "juniper castro",
-      "status": "sporadic",
-      "link": "https://www.tumblr.com/erotiyk",
-      "last_active": "2026-11-30"
-    },
-    {
-      "id": "willa-jean",
-      "url": "WILLA-JEAN",
-      "muse": "willa winslow",
-      "status": "sporadic",
-      "link": "https://willa-jean.tumblr.com",
-      "last_active": "2026-10-25"
     },
     {
       "id": "iconik",
       "url": "ICONIK",
       "muse": "denali delacruz",
-      "status": "semi-hiatus",
+      "status": "building",
       "link": "https://iconik.tumblr.com",
-      "last_active": "2026-10-23",
+      "last_active": "2026-10-23"
+    },
+    {
+      "id": "willa-jean",
+      "url": "WILLA-JEAN",
+      "muse": "willa winslow",
+      "status": "semi-hiatus",
+      "link": "https://willa-jean.tumblr.com",
+      "last_active": "2026-10-25",
+      "group": "shelf"
+    },
+    {
+      "id": "gospul",
+      "url": "GOSPUL",
+      "muse": "cecily noväk",
+      "status": "semi-hiatus",
+      "link": "https://gospul.tumblr.com",
+      "last_active": "2026-10-26",
       "group": "shelf"
     },
     {
@@ -75,15 +85,6 @@
       "status": "semi-hiatus",
       "link": "https://godbrks.tumblr.com",
       "last_active": "2026-11-18",
-      "group": "shelf"
-    },
-    {
-      "id": "gospul",
-      "url": "GOSPUL",
-      "muse": "cecily noväk",
-      "status": "hiatus",
-      "link": "https://gospul.tumblr.com",
-      "last_active": "2026-10-26",
       "group": "shelf"
     },
     {
