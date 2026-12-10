@@ -1,8 +1,9 @@
 {
   "active": [
-    "dytzy"
+    "dytzy",
+    "wrekdt"
   ],
-  "date": "DECEMBER 4 . 2026",
+  "date": "DECEMBER 9 . 2026",
   "blog_list_label": "BLOGS",
   "groups": [
     {
@@ -32,7 +33,7 @@
       "muse": "anastasia hollis",
       "status": "high",
       "link": "https://www.tumblr.com/dytzies",
-      "last_active": "2026-12-04"
+      "last_active": "2026-12-09"
     },
     {
       "id": "wrekdt",
@@ -40,7 +41,7 @@
       "muse": "jonah marsden",
       "status": "building",
       "link": "https://www.tumblr.com/wrekdt",
-      "last_active": "2026-11-29"
+      "last_active": "2026-12-09"
     },
     {
       "id": "erotyik",
@@ -122,10 +123,10 @@
     "small_size": "0.6rem"
   },
   "stats": {
-    "total_days_recorded": 41,
+    "total_days_recorded": 42,
     "blog_active_days": {
-      "dytzy": 4,
-      "wrekdt": 3,
+      "dytzy": 5,
+      "wrekdt": 4,
       "erotyik": 18,
       "willa-jean": 12,
       "iconik": 7,
@@ -285,6 +286,10 @@
       ],
       "2026-12-04": [
         "dytzy"
+      ],
+      "2026-12-09": [
+        "dytzy",
+        "wrekdt"
       ]
     }
   }
