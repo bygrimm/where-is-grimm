@@ -1,9 +1,8 @@
 {
   "active": [
-    "dytzy",
     "wrekdt"
   ],
-  "date": "DECEMBER 9 . 2026",
+  "date": "DECEMBER 14 . 2026",
   "blog_list_label": "BLOGS",
   "groups": [
     {
@@ -50,7 +49,7 @@
       "muse": "jonah marsden",
       "status": "high",
       "link": "https://www.tumblr.com/wrekdt",
-      "last_active": "2026-12-09"
+      "last_active": "2026-12-14"
     },
     {
       "id": "iconik",
@@ -124,15 +123,15 @@
     "small_size": "0.6rem"
   },
   "stats": {
-    "total_days_recorded": 42,
+    "total_days_recorded": 43,
     "blog_active_days": {
-      "dytzy": 5,
-      "wrekdt": 4,
       "erotyik": 18,
-      "willa-jean": 12,
+      "dytzy": 5,
+      "wrekdt": 5,
       "iconik": 7,
-      "godbrks": 4,
+      "willa-jean": 12,
       "gospul": 3,
+      "godbrks": 4,
       "ensane": 9,
       "corpsight": 5,
       "mazeys": 3
@@ -290,6 +289,9 @@
       ],
       "2026-12-09": [
         "dytzy",
+        "wrekdt"
+      ],
+      "2026-12-14": [
         "wrekdt"
       ]
     }
