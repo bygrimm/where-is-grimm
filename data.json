@@ -1,8 +1,8 @@
 {
   "active": [
-    "wrekdt"
+    "iconik"
   ],
-  "date": "DECEMBER 14 . 2026",
+  "date": "DECEMBER 19 . 2026",
   "blog_list_label": "BLOGS",
   "groups": [
     {
@@ -57,7 +57,7 @@
       "muse": "denali delacruz",
       "status": "building",
       "link": "https://iconik.tumblr.com",
-      "last_active": "2026-10-23"
+      "last_active": "2026-12-19"
     },
     {
       "id": "willa-jean",
@@ -123,12 +123,12 @@
     "small_size": "0.6rem"
   },
   "stats": {
-    "total_days_recorded": 43,
+    "total_days_recorded": 44,
     "blog_active_days": {
       "erotyik": 18,
       "dytzy": 5,
       "wrekdt": 5,
-      "iconik": 7,
+      "iconik": 8,
       "willa-jean": 12,
       "gospul": 3,
       "godbrks": 4,
@@ -293,6 +293,9 @@
       ],
       "2026-12-14": [
         "wrekdt"
+      ],
+      "2026-12-19": [
+        "iconik"
       ]
     }
   }
