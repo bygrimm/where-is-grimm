@@ -1,8 +1,8 @@
 {
   "active": [
-    "iconik"
+    "erotyik"
   ],
-  "date": "DECEMBER 31 . 2026",
+  "date": "JANUARY 1 . 2027",
   "blog_list_label": "BLOGS",
   "groups": [
     {
@@ -33,7 +33,7 @@
       "muse": "juniper castro",
       "status": "main",
       "link": "https://www.tumblr.com/erotiyk",
-      "last_active": "2026-11-30"
+      "last_active": "2027-01-01"
     },
     {
       "id": "dytzy",
@@ -123,9 +123,9 @@
     "small_size": "0.6rem"
   },
   "stats": {
-    "total_days_recorded": 47,
+    "total_days_recorded": 48,
     "blog_active_days": {
-      "erotyik": 18,
+      "erotyik": 19,
       "dytzy": 5,
       "wrekdt": 5,
       "iconik": 11,
@@ -305,6 +305,9 @@
       ],
       "2026-12-31": [
         "iconik"
+      ],
+      "2027-01-01": [
+        "erotyik"
       ]
     }
   }
